@@ -1,43 +1,43 @@
 using UnityEngine;
-using UnityEngine.UI;
+using TMPro;
 
-public class Timer : MonoBehaviour
+public class CountdownTimer : MonoBehaviour
 {
-    public float timeRemaining = 10;
-    public bool timerIsRunning ;
-    public Text timeText;
+    public float timeRemaining = 60f;
+    public TextMeshProUGUI timerText;
 
-    private void Start()
-    {
-        // Starts the timer automatically
-        timerIsRunning = true;
-    }
+    private bool _timerFinished;
 
     void Update()
     {
-        if (timerIsRunning)
+        if (timeRemaining > 0)
         {
-            if (timeRemaining > 0)
+            timeRemaining -= Time.deltaTime;
+        }
+        else
+        {
+            timeRemaining = 0;
+
+            if (!_timerFinished)
             {
-                timeRemaining -= Time.deltaTime;
-                DisplayTime(timeRemaining);
+                _timerFinished = true;
+                TimerFinished();
             }
-            else
-            {
-                Debug.Log("Time has run out!");
-                timeRemaining = 0;
-                timerIsRunning = false;
-            }
+        }
+
+        int minutes = Mathf.FloorToInt(timeRemaining / 60);
+        int seconds = Mathf.FloorToInt(timeRemaining % 60);
+
+        timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+
+        if (timeRemaining <= 10)
+        {
+            timerText.color = Color.red;
         }
     }
 
-    void DisplayTime(float timeToDisplay)
+    void TimerFinished()
     {
-        timeToDisplay += 1;
-
-        float minutes = Mathf.FloorToInt(timeToDisplay / 60); 
-        float seconds = Mathf.FloorToInt(timeToDisplay % 60);
-
-        timeText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+        Debug.Log("Time's Up!");
     }
 }
