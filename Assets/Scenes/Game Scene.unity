@@ -509,8 +509,8 @@ GameObject:
   - component: {fileID: 1165753263}
   - component: {fileID: 1165753262}
   m_Layer: 0
-  m_Name: Circle
-  m_TagString: Untagged
+  m_Name: Player
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -750,7 +750,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1345817458}
   - component: {fileID: 1345817459}
-  - component: {fileID: 1345817461}
   - component: {fileID: 1345817460}
   m_Layer: 0
   m_Name: Square
@@ -847,21 +846,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 423968b205bec6046a020010fa2cbfe7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  bullet: {fileID: 1345817457}
+  bullet: {fileID: 7410371306303503589, guid: 7279a87fd15b1f84391654767dae35b9, type: 3}
   bulletPosition: {fileID: 1211714366}
   timer: 0
---- !u!114 &1345817461
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1345817457}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9945acd9272e53b43a3d59d8b76d82ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ChargerBehavior
 --- !u!1 &2088082738
 GameObject:
   m_ObjectHideFlags: 0
