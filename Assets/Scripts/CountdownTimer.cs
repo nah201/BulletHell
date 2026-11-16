@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class CountdownTimer : MonoBehaviour
 {
@@ -38,6 +39,7 @@ public class CountdownTimer : MonoBehaviour
 
     void TimerFinished()
     {
+        SceneManager.LoadScene("MainMenu");
         Debug.Log("Time's Up!");
     }
 }
