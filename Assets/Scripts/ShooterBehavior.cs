@@ -25,5 +25,6 @@ public class EnemyController : MonoBehaviour
     void Shoot()
     {
         Instantiate(bullet, bulletPosition.position, Quaternion.identity);
+        
     }
 }

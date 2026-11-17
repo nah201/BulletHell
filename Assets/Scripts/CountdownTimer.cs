@@ -25,7 +25,6 @@ public class CountdownTimer : MonoBehaviour
                 TimerFinished();
             }
         }
-
         int minutes = Mathf.FloorToInt(timeRemaining / 60);
         int seconds = Mathf.FloorToInt(timeRemaining % 60);
 
@@ -39,7 +38,7 @@ public class CountdownTimer : MonoBehaviour
 
     void TimerFinished()
     {
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("MainMenu Scene");
         Debug.Log("Time's Up!");
     }
 }

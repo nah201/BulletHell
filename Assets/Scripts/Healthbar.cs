@@ -22,11 +22,11 @@ public class Healthbar : MonoBehaviour
         
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.collider.gameObject.tag == "Enemy")
+        if (collision.gameObject.CompareTag("Enemy"))
         {
-            Destroy(collision.collider.gameObject);
+            Destroy(collision.gameObject);
             lives -= 1;
             for (int i = 0; i < livesUI.Length; i++)
             {
@@ -41,7 +41,6 @@ public class Healthbar : MonoBehaviour
             }
             if (lives <= 0)
             {
-                Time.timeScale = 0;
                 GameOver();
             }
         }
@@ -49,6 +48,6 @@ public class Healthbar : MonoBehaviour
 
     void GameOver()
     {
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("MainMenu Scene");
     }
 }
