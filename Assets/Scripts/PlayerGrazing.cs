@@ -22,7 +22,7 @@ public class PlayerGrazing : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            _pointManager.Addtoken(50);
+             _pointManager.Addtoken(50);
         }
     }
 }

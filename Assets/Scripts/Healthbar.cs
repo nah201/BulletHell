@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class Healthbar : MonoBehaviour
 {
+    private TokenManager _tokenManager;
     public int lives = 3;
     public Image[] livesUI; 
 
@@ -13,7 +14,7 @@ public class Healthbar : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-   
+        _tokenManager = GameObject.Find("TokenManager").GetComponent<TokenManager>();
     }
 
     // Update is called once per frame
@@ -48,6 +49,7 @@ public class Healthbar : MonoBehaviour
 
     void GameOver()
     {
+        _tokenManager.ResetToken();
         SceneManager.LoadScene("MainMenu Scene");
     }
 }

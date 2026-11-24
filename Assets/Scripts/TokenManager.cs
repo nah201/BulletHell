@@ -4,13 +4,26 @@ using TMPro;
 
 public class TokenManager : MonoBehaviour
 {
-    public int tokens;
+    public static int Tokens;
+    
     public TMP_Text tokentext;
 
     public void Addtoken(int amount)
     {
-        tokens += amount;
-        tokentext.text = "Tokens: " + tokens.ToString();
+        Tokens += amount;
+        
+        tokentext.text = "Tokens: " + Tokens.ToString();
+    }
+
+    public void Subtracttoken(int amount)
+    {
+        Tokens -= amount;
+        tokentext.text = "Tokens: " + Tokens.ToString();
+    }
+
+    public void ResetToken()
+    {
+        Tokens = 0;
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

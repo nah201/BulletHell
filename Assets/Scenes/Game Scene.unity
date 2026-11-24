@@ -1546,7 +1546,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f81386c25674aa41ba1702aeb9c7e78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TokenManager
-  tokens: 0
   tokentext: {fileID: 935605265}
 --- !u!4 &1264251026
 Transform:
