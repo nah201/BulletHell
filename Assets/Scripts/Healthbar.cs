@@ -7,7 +7,7 @@ public class Healthbar : MonoBehaviour
     private TokenManager _tokenManager;
     public int lives = 3;
     public Image[] livesUI; 
-
+    private CountdownTimer _countdownTimer;
    
 
     
@@ -49,6 +49,7 @@ public class Healthbar : MonoBehaviour
 
     void GameOver()
     {
+        _countdownTimer.LevelReset();
         _tokenManager.ResetToken();
         SceneManager.LoadScene("MainMenu Scene");
     }

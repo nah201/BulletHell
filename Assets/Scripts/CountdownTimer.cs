@@ -9,6 +9,12 @@ public class CountdownTimer : MonoBehaviour
 
     private bool _timerFinished;
 
+    public static int Level;
+
+    public void LevelReset()
+    {
+        Level = 0;
+    }
     void Update()
     {
         if (timeRemaining > 0)
@@ -38,6 +44,7 @@ public class CountdownTimer : MonoBehaviour
 
     void TimerFinished()
     {
+        Level += 1;
         SceneManager.LoadScene("MainMenu Scene");
         Debug.Log("Time's Up!");
     }
