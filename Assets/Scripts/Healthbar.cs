@@ -6,7 +6,7 @@ public class Healthbar : MonoBehaviour
 {
     private TokenManager _tokenManager;
     public int lives = 3;
-    public Image[] livesUI; 
+    public Image[] livesUI;
     private CountdownTimer _countdownTimer;
    
 
@@ -15,6 +15,7 @@ public class Healthbar : MonoBehaviour
     void Start()
     {
         _tokenManager = GameObject.Find("TokenManager").GetComponent<TokenManager>();
+        _countdownTimer = GameObject.Find("CountdownTimer").GetComponent<CountdownTimer>();
     }
 
     // Update is called once per frame

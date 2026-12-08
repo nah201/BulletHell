@@ -6,14 +6,14 @@ public class CountdownTimer : MonoBehaviour
 {
     public float timeRemaining = 60f;
     public TextMeshProUGUI timerText;
-
+    
     private bool _timerFinished;
 
-    public static int Level;
+    public static int Level = 1 ;
 
     public void LevelReset()
     {
-        Level = 0;
+        Level = 1;
     }
     void Update()
     {
