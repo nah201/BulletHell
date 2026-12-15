@@ -1,10 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Runtime.ExceptionServices;
 using TMPro;
 using UnityEngine;
-using UnityEngine.Serialization;
-using UnityEngine.UI;
+
 
 public class Upgrades : MonoBehaviour
 {
@@ -13,56 +9,43 @@ public class Upgrades : MonoBehaviour
     private CountdownTimer _countdownTimer;
     public string UpgradeName;
     public int UpgradeCost;
-    
-    public List<Button> buttons;
 
-    void UpgradeSelection(string upgradeType)
+    public static int TimerDown;
+    public static int Speedup;
+    public static int CountdownTimerDown;
+    public static int Iframeup;
+    private TMP_Text _costText;
+
+    private void Start()
     {
-        if (upgradeType == "Common")
-        {
-                UpgradeName = "Speed Up";
-                UpgradeCost = (10 * CountdownTimer.Level);
-        }
-        else if (upgradeType == "Rare")
-        {
-            UpgradeName = "GrazeUp";
-            UpgradeCost = (25 * CountdownTimer.Level);
-        }
-        else if (upgradeType == "Legendary")
-        {
-            UpgradeName = "Hitbox Decrease";
-            UpgradeCost = (50 * CountdownTimer.Level);
-
-        }
-        else
-        {
-            UpgradeName = "Timer Down";
-            UpgradeCost = (200 * CountdownTimer.Level);
-        }
+        _costText = GetComponentInChildren<TMP_Text>();
+        _costText.text = UpgradeName;
+        _tokenManager = GameObject.Find("TokenManager").GetComponent<TokenManager>();
     }
-    
-    void UpgradeAssigner()
+
+    public void Upgrade()
     {
-        for (int i = 0; i < _rng.Values.Length; i++)
+        // if user has the money
+        // apply upgrade
+        if (TokenManager.Tokens >= UpgradeCost)
         {
-            UpgradeSelection(_rng.Values[i]);
-            foreach(Button text in buttons)
+            _tokenManager.Subtracttoken(UpgradeCost);
+            if (UpgradeName == "TimerDown")
             {
-                
+                TimerDown += 1;
+            }
+            else if (UpgradeName == "Speedup")
+            {
+                Speedup += 1;
+            }
+            else if (UpgradeName == "CountdownTimerDown")
+                {
+                CountdownTimerDown += 1;
+                }
+            else if (UpgradeName == "Iframeup") 
+            {
+                Iframeup += 1;
             }
         }
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    
-    
-    void Start()
-    { 
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

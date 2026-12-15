@@ -6,10 +6,19 @@ public class CountdownTimer : MonoBehaviour
 {
     public float timeRemaining = 60f;
     public TextMeshProUGUI timerText;
+    public TMP_Text leveltext;  
+    private Upgrades Upgrade;
     
     private bool _timerFinished;
 
     public static int Level = 1 ;
+
+    void Start()
+    {
+        Upgrade = GameObject.Find("Upgrades").GetComponent<Upgrades>();
+        timeRemaining = timeRemaining + ((Level * 5 ) - 5);
+        timeRemaining = timeRemaining - (Upgrades.CountdownTimerDown * 2);
+    }
 
     public void LevelReset()
     {
@@ -17,6 +26,7 @@ public class CountdownTimer : MonoBehaviour
     }
     void Update()
     {
+        leveltext.text =  "Level: " + Level.ToString();
         if (timeRemaining > 0)
         {
             timeRemaining -= Time.deltaTime;
@@ -45,7 +55,7 @@ public class CountdownTimer : MonoBehaviour
     void TimerFinished()
     {
         Level += 1;
-        SceneManager.LoadScene("MainMenu Scene");
+        SceneManager.LoadScene("Shop Scene");
         Debug.Log("Time's Up!");
     }
 }

@@ -8,7 +8,14 @@ public class PlayerController : MonoBehaviour
     public Vector2 movementSpeed = new Vector2(100.0f, 100.0f); // 2D Movement speed to have independant axis speed
     private Rigidbody2D _rigidbody2D; // Local rigidbody variable to hold a reference to the attached Rigidbody2D component
     private Vector2 _inputVector = new Vector2(0.0f, 0.0f);
+    private static Upgrades Upgrade;
 
+
+    void Start()
+    {
+        Upgrade = gameObject.GetComponent<Upgrades>();
+        movementSpeed *= (1 + (Upgrades.Speedup / 10));
+    }
     void Awake()
     {
         // Setup Rigidbody for frictionless top down movement and dynamic collision
@@ -23,6 +30,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         _inputVector = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).normalized;
+        
     }
 
     void FixedUpdate()
