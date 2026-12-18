@@ -1,10 +1,13 @@
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem.Controls;
 
 public class EnemyBulletScript : MonoBehaviour
 {
     private GameObject _player;
     private Rigidbody2D _rb;
+
+    private float timer;
 
     public float force;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,6 +25,10 @@ public class EnemyBulletScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        timer += Time.deltaTime;
+        if (timer >= 10)
+        {
+            GameObject.Destroy(gameObject);
+        }
     }
 }

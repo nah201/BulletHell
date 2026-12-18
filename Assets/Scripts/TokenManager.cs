@@ -12,13 +12,13 @@ public class TokenManager : MonoBehaviour
     {
         Tokens += amount;
         
-        tokentext.text = "Tokens: " + Tokens.ToString();
+        tokentext.text = "Points: " + Tokens.ToString();
     }
 
     public void Subtracttoken(int amount)
     {
         Tokens -= amount;
-        tokentext.text = "Tokens: " + Tokens.ToString();
+        tokentext.text = "Points: " + Tokens.ToString();
     }
 
     public void ResetToken()
@@ -28,7 +28,7 @@ public class TokenManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        tokentext.text = "Tokens: " + Tokens.ToString();
+        tokentext.text = "Points: " + Tokens.ToString();
     }
 
     // Update is called once per frame

@@ -5,8 +5,8 @@ public class PlayerGrazing : MonoBehaviour
 {
     private TokenManager _pointManager;
     private SpriteRenderer spriteRenderer;
-    private float timer;
-    private float gtime = 999;
+    public float timer;
+    public float gtime = 999;
 
     public GameObject target;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -21,13 +21,15 @@ public class PlayerGrazing : MonoBehaviour
     {
         timer += Time.deltaTime;
         transform.position = target.transform.position;
-        if ((timer = gtime + 2) != 0)
+        if ((timer >= (gtime + 0.25)))
         {
             var color = spriteRenderer.color;
             color.a = (0f);
             spriteRenderer.color = color;
         }
         
+        
+
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

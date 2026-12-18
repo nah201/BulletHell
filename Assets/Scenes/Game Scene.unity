@@ -1872,6 +1872,37 @@ MonoBehaviour:
   bullet: {fileID: 7410371306303503589, guid: 7279a87fd15b1f84391654767dae35b9, type: 3}
   bulletPosition: {fileID: 1211714366}
   timer: 0
+--- !u!1 &1386301795
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1386301796}
+  m_Layer: 0
+  m_Name: SquarePos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1386301796
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1386301795}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1000.01, y: -965.3018, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2136942855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1473279273
 GameObject:
   m_ObjectHideFlags: 0
@@ -2057,7 +2088,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44e6a527e2ca143478c8728a4abffa77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CountdownTimer
-  timeRemaining: 5
+  timeRemaining: 30
   timerText: {fileID: 236525104}
   leveltext: {fileID: 206874512}
 --- !u!4 &1903608435
@@ -2106,6 +2137,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d2cd3b60dc5d864baa2074a99aeeed8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerGrazing
+  timer: 0
+  gtime: 999
   target: {fileID: 1165753261}
 --- !u!61 &1958282404
 BoxCollider2D:
@@ -2588,6 +2621,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2136942855}
+  - component: {fileID: 2136942856}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Respawn
@@ -2608,6 +2642,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1386301796}
   - {fileID: 1345817458}
   - {fileID: 300525438}
   - {fileID: 1165753265}
@@ -2616,6 +2651,20 @@ Transform:
   - {fileID: 1473279274}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2136942856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2136942853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27e5522e2a479484aa77f561082d86ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySpawning
+  Enemy: {fileID: 1464671193015469195, guid: ac6c1386d3d110045af3197d45bb3841, type: 3}
+  squarepos: {fileID: 1386301796}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
